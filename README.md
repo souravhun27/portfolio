@@ -7,8 +7,10 @@ index.html
 css/style.css
 js/main.js
 assets/
-  resume.pdf
-  images/   (favicon, og-image, project-*.svg (banner placeholders))
+  resume.pdf   (built from resume/resume.tex)
+  images/   (favicon, og-image, profile photo, project-*.jpg thumbnails)
+resume/
+  resume.tex   (LaTeX source of the resume)
 ```
 
 ## Run locally
@@ -18,8 +20,9 @@ assets/
 
 ## Things you must replace
 - **Photo:** your portrait is `assets/images/profile.jpg` (square, black & white, dark background). To change it, replace that file and keep the same name.
-- **Project links:** the four "View Project" buttons point to your GitHub repos. After you deploy projects, add their live URLs next to them.
-- **Project images:** swap `assets/images/project-*.svg (banner placeholders)` for real screenshots (16:9 works best) and update the `src`/`alt`.
+- **Project links:** Harbour and RogMitra.AI open their live demos, AdShield opens its demo video, and Lumen has both a Live Demo and a GitHub button.
+- **Project images:** thumbnails are `assets/images/project-*.jpg` (1600×900). When you replace one, bump the `?v=` number on its `src` so browsers fetch the new file.
+- **Resume:** edit `resume/resume.tex`, run `pdflatex resume.tex` in that folder, copy the PDF to `assets/resume.pdf` and bump `?v=` on the resume links.
 - **Social preview:** after deploying, change `og:image` / `twitter:image` in `<head>` to an absolute URL, e.g. `https://USERNAME.github.io/REPO/assets/images/og-image.png`.
 
 ## Push to GitHub
