@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -137,9 +137,9 @@
               <p>Generate, detect and defend against adversarial attacks on ImageNet image classifiers.</p>
             </article>
             <article class="stack-card" data-pos="3">
-              <span class="tag-pill">Transformers &middot; KeyBERT &middot; BERTopic</span>
-              <h3>KeyInsights</h3>
-              <p>NLP platform for keyword extraction, summarization, sentiment analysis, NER and topic modeling.</p>
+              <span class="tag-pill">FastAPI &middot; React &middot; RAG</span>
+              <h3>Lumen</h3>
+              <p>Semantic document intelligence: keyphrases, theme maps, AI briefs and chat with citations.</p>
             </article>
             <button class="swipe-btn" type="button" aria-label="Show next project"><svg aria-hidden="true"><use href="#i-swipe"/></svg></button>
           </div>
@@ -278,11 +278,14 @@
           </article>
 
           <article class="card reveal project tone-lavender" data-tilt="2">
-            <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>Transformers</li><li>KeyBERT</li><li>BERTopic</li></ul>
-            <h3 class="serif">KeyInsights &mdash; NLP Analysis Platform</h3>
-            <figure class="shot"><img src="assets/images/project-keyinsights.jpg?v=3" alt="KeyInsights banner: NLP Analysis Platform, with the app on a laptop showing sentiment analysis, top keyphrases and BERTopic topic modeling" width="1600" height="900" loading="lazy" decoding="async"></figure>
-            <p class="muted">An NLP platform for keyword extraction, summarization, sentiment analysis, NER and topic modeling. Achieved 0.83&ndash;0.86 Spearman correlation on keywords, 90&ndash;92% sentiment F1/accuracy and 85&ndash;90% NER F1.</p>
-            <a class="btn btn-dark" href="https://github.com/souravhun27/KeyWordExtractorBERT" target="_blank" rel="noopener noreferrer">View Project <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <ul class="tags" aria-label="Technologies"><li>FastAPI</li><li>React</li><li>ONNX</li><li>RAG</li><li>Gemini</li></ul>
+            <h3 class="serif">Lumen &mdash; Semantic Document Intelligence</h3>
+            <figure class="shot"><img src="assets/images/project-lumen.jpg?v=1" alt="Lumen banner: Semantic Document Intelligence, with the app showing a keyphrase constellation map and ranked keyphrases" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <p class="muted">An NLP and GenAI app that turns any document or PDF into ranked keyphrases, an interactive theme map, a streaming AI brief and chat with clickable citations. Keyphrases come from BGE embeddings re-ranked with Maximal Marginal Relevance and grouped by Ward clustering; chat uses hybrid RAG (dense + BM25 fused with Reciprocal Rank Fusion). ONNX embeddings instead of PyTorch make the image about 5&times; smaller, and a lean mode cuts peak RAM from about 1&nbsp;GB to 260&nbsp;MB so it runs on a free 512&nbsp;MB host. Every GenAI feature has a local fallback, so it works without an API key.</p>
+            <div class="project-actions">
+              <a class="btn btn-dark" href="https://lumen-sjc5.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-soft" href="https://github.com/souravhun27/lumen" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
           </article>
 
         </div>
