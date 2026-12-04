@@ -477,9 +477,6 @@ svg[aria-hidden="true"] { width: 1em; height: 1em; flex: none; }
 }
 .ticker-track { display: inline-flex; animation: ticker 48s linear infinite; }
 .ticker-track span { padding: 13px 0; font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; }
-.ticker-rev { background: var(--paper); color: var(--ink); }
-.ticker-rev .ticker-track { animation-direction: reverse; animation-duration: 36s; }
-.ticker-rev .ticker-track span { font-family: var(--serif); text-transform: none; letter-spacing: .02em; font-size: clamp(1.4rem, 3vw, 2.2rem); padding: 10px 0; }
 .ticker:hover .ticker-track { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
@@ -576,19 +573,37 @@ svg[aria-hidden="true"] { width: 1em; height: 1em; flex: none; }
 }
 .ticker .ticker-track span { padding-right: .45em; }
 .ticker-track { animation-duration: 90s; }
-.ticker-rev .ticker-track { animation-duration: 70s; }
 
 /* =========================================================
    Dark mode (follows the device setting)
    ========================================================= */
-:root { color-scheme: light dark; }
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0c0c0c; --ink: #f1efea; --muted: #a8a8a8;
+  --line: #2a2a2a; --line-strong: #444; --soft: #171717; --chip: #171717;
+}
+:root[data-theme="dark"] .shot, :root[data-theme="dark"] .hover-preview { background-color: #000; }
+:root[data-theme="dark"] .tags li { border-color: var(--line-strong); }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --paper: #0c0c0c; --ink: #f1efea; --muted: #a8a8a8;
     --line: #2a2a2a; --line-strong: #444; --soft: #171717; --chip: #171717;
   }
-  .shot, .hover-preview { background-color: #000; }
-  .tags li { border-color: var(--line-strong); }
+  :root:not([data-theme="light"]) .shot, :root:not([data-theme="light"]) .hover-preview { background-color: #000; }
+  :root:not([data-theme="light"]) .tags li { border-color: var(--line-strong); }
+}
+
+/* light/dark toggle: show the icon for the mode you would switch to */
+.theme-btn .i-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+:root[data-theme="dark"] .theme-btn .i-sun { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-btn .i-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-btn .i-sun { display: block; }
+}
+html.theme-anim, html.theme-anim * { transition: background-color .35s ease, color .35s ease, border-color .35s ease !important; }
 }
 
 /* =========================================================
