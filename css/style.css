@@ -604,7 +604,6 @@ svg[aria-hidden="true"] { width: 1em; height: 1em; flex: none; }
   :root:not([data-theme="light"]) .theme-btn .i-sun { display: block; }
 }
 html.theme-anim, html.theme-anim * { transition: background-color .35s ease, color .35s ease, border-color .35s ease !important; }
-}
 
 /* =========================================================
    Hero
@@ -690,3 +689,16 @@ html.theme-anim, html.theme-anim * { transition: background-color .35s ease, col
 .nowrap { white-space: nowrap; }
 .cta-title { font-size: clamp(2.4rem, 8.2vw, 6.6rem); }
 .cta-title .arrow { margin-left: 0; }
+
+/* contact: icons only */
+.contact-list { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-list a { min-height: 0; gap: 0; }
+.contact-list a:hover { text-decoration: none; }
+.contact-list .icon-btn.static > span { width: 56px; height: 56px; font-size: 1.35rem; border-color: var(--ink); }
+.contact-list a:hover .icon-btn > span, .contact-list a:focus-visible .icon-btn > span { background: var(--ink); color: var(--paper); }
+
+/* hero: balanced masthead on larger screens */
+@media (min-width: 760px) {
+  .hero-name { font-size: clamp(5rem, 11vw, 8.75rem); letter-spacing: .14em; margin-bottom: 26px; }
+  .hero-line { font-size: 1.2rem; }
+}
