@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 
   <script type="application/ld+json">
   {
@@ -72,10 +72,16 @@
 
       <ul class="nav-links" id="nav-links">
         <li><a href="#home" data-nav="home">Home</a></li>
-        <li><a href="#about" data-nav="about">About</a></li>
         <li><a href="#projects" data-nav="projects">Projects</a></li>
+        <li><a href="#about" data-nav="about">About</a></li>
         <li><a href="#resume" data-nav="resume">Resume</a></li>
         <li class="nav-underline" aria-hidden="true"></li>
+        <li class="menu-socials">
+          <a class="icon-btn" href="https://github.com/souravhun27" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span><svg aria-hidden="true"><use href="#i-github"/></svg></span></a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/sourav-4809a3269/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span><svg aria-hidden="true"><use href="#i-linkedin"/></svg></span></a>
+          <a class="icon-btn" href="https://medium.com/@souravhun" target="_blank" rel="noopener noreferrer" aria-label="Medium"><span><svg aria-hidden="true"><use href="#i-medium"/></svg></span></a>
+          <a class="icon-btn" href="mailto:souravhun@gmail.com" aria-label="Email"><span><svg aria-hidden="true"><use href="#i-mail"/></svg></span></a>
+        </li>
       </ul>
 
       <div class="nav-right">
@@ -89,6 +95,7 @@
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
       </div>
+      <span class="progress" aria-hidden="true"></span>
     </nav>
   </header>
 
@@ -122,10 +129,10 @@
           <h2 class="serif card-title">My Projects</h2>
 
           <ol class="index-list">
-            <li><a href="#p-harbour"><span class="idx">01</span><span class="name">Harbour</span><span class="meta">React &middot; FastAPI &middot; Docker</span></a></li>
-            <li><a href="#p-rogmitra"><span class="idx">02</span><span class="name">RogMitra.AI</span><span class="meta">PyTorch &middot; Captum &middot; SHAP</span></a></li>
-            <li><a href="#p-adshield"><span class="idx">03</span><span class="name">AdShield</span><span class="meta">PyTorch &middot; timm &middot; Flask</span></a></li>
-            <li><a href="#p-lumen"><span class="idx">04</span><span class="name">Lumen</span><span class="meta">FastAPI &middot; React &middot; RAG</span></a></li>
+            <li><a href="#p-harbour" data-preview="assets/images/project-harbour-800.webp"><span class="idx">01</span><span class="name">Harbour</span><span class="meta">React &middot; FastAPI &middot; Docker</span></a></li>
+            <li><a href="#p-rogmitra" data-preview="assets/images/project-rogmitra-800.webp"><span class="idx">02</span><span class="name">RogMitra.AI</span><span class="meta">PyTorch &middot; Captum &middot; SHAP</span></a></li>
+            <li><a href="#p-adshield" data-preview="assets/images/project-adshield-800.webp"><span class="idx">03</span><span class="name">AdShield</span><span class="meta">PyTorch &middot; timm &middot; Flask</span></a></li>
+            <li><a href="#p-lumen" data-preview="assets/images/project-lumen-800.webp"><span class="idx">04</span><span class="name">Lumen</span><span class="meta">FastAPI &middot; React &middot; RAG</span></a></li>
           </ol>
 
           <div class="stack-foot">
@@ -157,6 +164,75 @@
           </article>
         </div>
 
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Python &middot; PyTorch &middot; FastAPI &middot; React &middot; LangChain &middot; RAG &middot; Transformers &middot; Docker &middot; PostgreSQL &middot; Explainable AI &middot; Computer Vision &middot; Python &middot; PyTorch &middot; FastAPI &middot; React &middot; LangChain &middot; RAG &middot; Transformers &middot; Docker &middot; PostgreSQL &middot; Explainable AI &middot; Computer Vision &middot; Python &middot; PyTorch &middot; FastAPI &middot; React &middot; LangChain &middot; RAG &middot; Transformers &middot; Docker &middot; PostgreSQL &middot; Explainable AI &middot; Computer Vision &middot;</span><span>Python &middot; PyTorch &middot; FastAPI &middot; React &middot; LangChain &middot; RAG &middot; Transformers &middot; Docker &middot; PostgreSQL &middot; Explainable AI &middot; Computer Vision &middot; Python &middot; PyTorch &middot; FastAPI &middot; React &middot; LangChain &middot; RAG &middot; Transformers &middot; Docker &middot; PostgreSQL &middot; Explainable AI &middot; Computer Vision &middot; Python &middot; PyTorch &middot; FastAPI &middot; React &middot; LangChain &middot; RAG &middot; Transformers &middot; Docker &middot; PostgreSQL &middot; Explainable AI &middot; Computer Vision &middot;</span></div></div>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section projects-section" aria-labelledby="projects-title">
+      <div class="projects-layout">
+
+        <aside class="card reveal intro-card">
+          <h2 class="serif" id="projects-title">Over the past couple of years, I've built projects across adversarial AI, explainable healthcare, NLP and full-stack web. Here are a few of my best:</h2>
+          <a class="btn btn-soft" href="mailto:souravhun@gmail.com">Get in touch <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </aside>
+
+        <div class="project-list" data-stagger id="project-list">
+
+          <article id="p-harbour" class="card reveal project tone-gray">
+            <ul class="tags" aria-label="Technologies"><li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li></ul>
+            <h3 class="serif">Harbour &mdash; Building &amp; Space Operations Platform</h3>
+            <figure class="shot"><img src="assets/images/project-harbour-1600.webp" srcset="assets/images/project-harbour-800.webp 800w, assets/images/project-harbour-1600.webp 1600w" sizes="(min-width: 1140px) 620px, (min-width: 900px) 54vw, calc(100vw - 32px)" alt="Harbour banner: Spaces, Running Smoothly, with the app on a laptop showing maintenance requests, a floor plan and a status timeline" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <p class="muted">A multi-tenant platform for maintenance, staff routing, bookings and analytics across hostels, co-living spaces and offices.</p>
+            <ul class="stats" aria-label="Key results"><li><b>584</b><span>Automated tests</span></li><li><b>6</b><span>Access levels</span></li><li><b>TOTP</b><span>2FA admin sign-in</span></li></ul>
+            <div class="project-actions">
+              <a class="btn btn-dark" href="https://harbour-0j6b.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-soft" href="https://github.com/souravhun27/harbour" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <p class="demo-note">Free hosting: may take about a minute to wake up.</p>
+          </article>
+
+          <article id="p-rogmitra" class="card reveal project tone-lavender">
+            <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>Captum</li><li>SHAP</li><li>Streamlit</li></ul>
+            <h3 class="serif">RogMitra.AI &mdash; Explainable Disease Prediction</h3>
+            <figure class="shot"><img src="assets/images/project-rogmitra-1600.webp" srcset="assets/images/project-rogmitra-800.webp 800w, assets/images/project-rogmitra-1600.webp 1600w" sizes="(min-width: 1140px) 620px, (min-width: 900px) 54vw, calc(100vw - 32px)" alt="RogMitra.AI banner: Explainable Disease Prediction, with the app on a laptop showing top-3 predictions, symptom contributions, uncertainty and a red-flag alert" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <p class="muted">An explainable disease predictor with calibrated top-3 diagnoses, per-symptom explanations (Integrated Gradients, SHAP) and uncertainty estimates.</p>
+            <ul class="stats" aria-label="Key results"><li><b>92.0%</b><span>Accuracy with half the symptoms removed</span></li><li><b>0.041 &rarr; &asymp;0</b><span>Calibration error (ECE)</span></li><li><b>43</b><span>Automated tests</span></li></ul>
+            <div class="project-actions">
+              <a class="btn btn-dark" href="https://rogmitra-ai-hun.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-soft" href="https://github.com/souravhun27/rogmitra-ai" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <p class="demo-note">If the app is asleep, click the wake-up button on its page.</p>
+          </article>
+
+          <article id="p-adshield" class="card reveal project tone-gray">
+            <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>timm</li><li>Flask</li><li>OpenCV</li></ul>
+            <h3 class="serif">AdShield &mdash; Adversarial Attack, Detection &amp; Defence</h3>
+            <figure class="shot"><img src="assets/images/project-adshield-1600.webp" srcset="assets/images/project-adshield-800.webp 800w, assets/images/project-adshield-1600.webp 1600w" sizes="(min-width: 1140px) 620px, (min-width: 900px) 54vw, calc(100vw - 32px)" alt="AdShield banner: Adversarial Attack, Detection &amp; Defence, with the app on a laptop comparing an original dog photo, its PGD adversarial version and the perturbation map" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <p class="muted">Generates, detects and defends against adversarial attacks (FGSM, PGD) on ImageNet image classifiers.</p>
+            <ul class="stats" aria-label="Key results"><li><b>100%</b><span>Attacks detected, 0% false alarms</span></li><li><b>97.6%</b><span>Correct labels restored</span></li><li><b>&epsilon; = 4/255</b><span>PGD attack strength</span></li></ul>
+            <div class="project-actions">
+              <a class="btn btn-dark" href="https://youtu.be/fIo1QrQHR6c" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-soft" href="https://github.com/souravhun27/adversarial-shield" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+
+          <article id="p-lumen" class="card reveal project tone-lavender">
+            <ul class="tags" aria-label="Technologies"><li>FastAPI</li><li>React</li><li>ONNX</li><li>RAG</li><li>Gemini</li></ul>
+            <h3 class="serif">Lumen &mdash; Semantic Document Intelligence</h3>
+            <figure class="shot"><img src="assets/images/project-lumen-1600.webp" srcset="assets/images/project-lumen-800.webp 800w, assets/images/project-lumen-1600.webp 1600w" sizes="(min-width: 1140px) 620px, (min-width: 900px) 54vw, calc(100vw - 32px)" alt="Lumen banner: Semantic Document Intelligence, with the app showing a keyphrase constellation map and ranked keyphrases" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <p class="muted">Turns any document or PDF into ranked keyphrases, an interactive theme map, a streaming AI brief and chat with clickable citations.</p>
+            <ul class="stats" aria-label="Key results"><li><b>~5&times;</b><span>Smaller image with ONNX</span></li><li><b>260&nbsp;MB</b><span>Peak RAM in lean mode</span></li><li><b>BM25 + Dense</b><span>Hybrid RAG retrieval</span></li></ul>
+            <div class="project-actions">
+              <a class="btn btn-dark" href="https://lumen-sjc5.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-soft" href="https://github.com/souravhun27/lumen" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <p class="demo-note">Free hosting: may take about a minute to wake up.</p>
+          </article>
+
+        </div>
+        <p class="carousel-count" id="carousel-count" aria-live="polite"><span>01</span> / 04 &middot; swipe</p>
       </div>
     </section>
 
@@ -226,71 +302,8 @@
       </article>
     </section>
 
-    <!-- ============ PROJECTS ============ -->
-    <section id="projects" class="section projects-section" aria-labelledby="projects-title">
-      <div class="projects-layout">
 
-        <aside class="card reveal intro-card">
-          <h2 class="serif" id="projects-title">Over the past couple of years, I've built projects across adversarial AI, explainable healthcare, NLP and full-stack web. Here are a few of my best:</h2>
-          <a class="btn btn-soft" href="mailto:souravhun@gmail.com">Get in touch <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </aside>
-
-        <div class="project-list" data-stagger>
-
-          <article id="p-harbour" class="card reveal project tone-gray">
-            <ul class="tags" aria-label="Technologies"><li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li></ul>
-            <h3 class="serif">Harbour &mdash; Building &amp; Space Operations Platform</h3>
-            <figure class="shot"><img src="assets/images/project-harbour-1600.webp" srcset="assets/images/project-harbour-800.webp 800w, assets/images/project-harbour-1600.webp 1600w" sizes="(min-width: 1140px) 620px, (min-width: 900px) 54vw, calc(100vw - 32px)" alt="Harbour banner: Spaces, Running Smoothly, with the app on a laptop showing maintenance requests, a floor plan and a status timeline" width="1600" height="900" loading="lazy" decoding="async"></figure>
-            <p class="muted">A multi-tenant platform for maintenance, staff routing, bookings and analytics across hostels, co-living spaces and offices.</p>
-            <ul class="stats" aria-label="Key results"><li><b>584</b><span>Automated tests</span></li><li><b>6</b><span>Access levels</span></li><li><b>TOTP</b><span>2FA admin sign-in</span></li></ul>
-            <div class="project-actions">
-              <a class="btn btn-dark" href="https://harbour-0j6b.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn-soft" href="https://github.com/souravhun27/harbour" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-            <p class="demo-note">Free hosting: may take about a minute to wake up.</p>
-          </article>
-
-          <article id="p-rogmitra" class="card reveal project tone-lavender">
-            <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>Captum</li><li>SHAP</li><li>Streamlit</li></ul>
-            <h3 class="serif">RogMitra.AI &mdash; Explainable Disease Prediction</h3>
-            <figure class="shot"><img src="assets/images/project-rogmitra-1600.webp" srcset="assets/images/project-rogmitra-800.webp 800w, assets/images/project-rogmitra-1600.webp 1600w" sizes="(min-width: 1140px) 620px, (min-width: 900px) 54vw, calc(100vw - 32px)" alt="RogMitra.AI banner: Explainable Disease Prediction, with the app on a laptop showing top-3 predictions, symptom contributions, uncertainty and a red-flag alert" width="1600" height="900" loading="lazy" decoding="async"></figure>
-            <p class="muted">An explainable disease predictor with calibrated top-3 diagnoses, per-symptom explanations (Integrated Gradients, SHAP) and uncertainty estimates.</p>
-            <ul class="stats" aria-label="Key results"><li><b>92.0%</b><span>Accuracy with half the symptoms removed</span></li><li><b>0.041 &rarr; &asymp;0</b><span>Calibration error (ECE)</span></li><li><b>43</b><span>Automated tests</span></li></ul>
-            <div class="project-actions">
-              <a class="btn btn-dark" href="https://rogmitra-ai-hun.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn-soft" href="https://github.com/souravhun27/rogmitra-ai" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-            <p class="demo-note">If the app is asleep, click the wake-up button on its page.</p>
-          </article>
-
-          <article id="p-adshield" class="card reveal project tone-gray">
-            <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>timm</li><li>Flask</li><li>OpenCV</li></ul>
-            <h3 class="serif">AdShield &mdash; Adversarial Attack, Detection &amp; Defence</h3>
-            <figure class="shot"><img src="assets/images/project-adshield-1600.webp" srcset="assets/images/project-adshield-800.webp 800w, assets/images/project-adshield-1600.webp 1600w" sizes="(min-width: 1140px) 620px, (min-width: 900px) 54vw, calc(100vw - 32px)" alt="AdShield banner: Adversarial Attack, Detection &amp; Defence, with the app on a laptop comparing an original dog photo, its PGD adversarial version and the perturbation map" width="1600" height="900" loading="lazy" decoding="async"></figure>
-            <p class="muted">Generates, detects and defends against adversarial attacks (FGSM, PGD) on ImageNet image classifiers.</p>
-            <ul class="stats" aria-label="Key results"><li><b>100%</b><span>Attacks detected, 0% false alarms</span></li><li><b>97.6%</b><span>Correct labels restored</span></li><li><b>&epsilon; = 4/255</b><span>PGD attack strength</span></li></ul>
-            <div class="project-actions">
-              <a class="btn btn-dark" href="https://youtu.be/fIo1QrQHR6c" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn-soft" href="https://github.com/souravhun27/adversarial-shield" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
-
-          <article id="p-lumen" class="card reveal project tone-lavender">
-            <ul class="tags" aria-label="Technologies"><li>FastAPI</li><li>React</li><li>ONNX</li><li>RAG</li><li>Gemini</li></ul>
-            <h3 class="serif">Lumen &mdash; Semantic Document Intelligence</h3>
-            <figure class="shot"><img src="assets/images/project-lumen-1600.webp" srcset="assets/images/project-lumen-800.webp 800w, assets/images/project-lumen-1600.webp 1600w" sizes="(min-width: 1140px) 620px, (min-width: 900px) 54vw, calc(100vw - 32px)" alt="Lumen banner: Semantic Document Intelligence, with the app showing a keyphrase constellation map and ranked keyphrases" width="1600" height="900" loading="lazy" decoding="async"></figure>
-            <p class="muted">Turns any document or PDF into ranked keyphrases, an interactive theme map, a streaming AI brief and chat with clickable citations.</p>
-            <ul class="stats" aria-label="Key results"><li><b>~5&times;</b><span>Smaller image with ONNX</span></li><li><b>260&nbsp;MB</b><span>Peak RAM in lean mode</span></li><li><b>BM25 + Dense</b><span>Hybrid RAG retrieval</span></li></ul>
-            <div class="project-actions">
-              <a class="btn btn-dark" href="https://lumen-sjc5.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn-soft" href="https://github.com/souravhun27/lumen" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-            <p class="demo-note">Free hosting: may take about a minute to wake up.</p>
-          </article>
-
-        </div>
-      </div>
-    </section>
+    <div class="ticker ticker-rev" aria-hidden="true"><div class="ticker-track"><span>Harbour &mdash; RogMitra.AI &mdash; AdShield &mdash; Lumen &mdash; Selected Work &mdash; Harbour &mdash; RogMitra.AI &mdash; AdShield &mdash; Lumen &mdash; Selected Work &mdash; Harbour &mdash; RogMitra.AI &mdash; AdShield &mdash; Lumen &mdash; Selected Work &mdash;</span><span>Harbour &mdash; RogMitra.AI &mdash; AdShield &mdash; Lumen &mdash; Selected Work &mdash; Harbour &mdash; RogMitra.AI &mdash; AdShield &mdash; Lumen &mdash; Selected Work &mdash; Harbour &mdash; RogMitra.AI &mdash; AdShield &mdash; Lumen &mdash; Selected Work &mdash;</span></div></div>
 
     <!-- ============ RESUME ============ -->
     <section id="resume" class="section" aria-labelledby="resume-title">
@@ -333,6 +346,6 @@
 
 <button class="scroll-btn" id="scroll-btn" type="button" aria-label="Scroll to next section"><svg aria-hidden="true"><use href="#i-chevrons"/></svg></button>
 
-<script src="js/main.js?v=2" defer></script>
+<script src="js/main.js?v=3" defer></script>
 </body>
 </html>

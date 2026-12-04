@@ -13,6 +13,12 @@
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* ---------- headings rise from behind a line ---------- */
+  $$('.card-title, .about-text h2, .intro-card h2, .project h3').forEach(h => {
+    h.classList.add('rise');
+    h.innerHTML = `<span class="rise-in">${h.innerHTML}</span>`;
+  });
+
   /* ---------- reveal on load / scroll (staggered) ---------- */
   const revealEls = $$('.reveal');
   $$('[data-stagger]').forEach(group => {
@@ -47,7 +53,7 @@
   const navLinks = $$('a[data-nav]', navList);
   const underline = $('.nav-underline', navList);
   const menuBtn  = $('#menu-btn');
-  const sections = ['home', 'about', 'projects', 'resume'].map(id => document.getElementById(id));
+  const sections = ['home', 'projects', 'about', 'resume'].map(id => document.getElementById(id));
   let activeId = 'home';
 
   function moveUnderline(link) {
@@ -81,11 +87,13 @@
 
   function closeMenu() {
     navList.classList.remove('open');
+    document.documentElement.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Open menu');
   }
   menuBtn.addEventListener('click', () => {
     const open = navList.classList.toggle('open');
+    document.documentElement.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
@@ -105,8 +113,21 @@
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => { pickActive(); updateScrollBtn(); ticking = false; });
+    requestAnimationFrame(() => { pickActive(); updateScrollBtn(); updateProgress(); ticking = false; });
+    scrollBtn.classList.add('is-scrolling');
+    clearTimeout(scrollIdle);
+    scrollIdle = setTimeout(() => scrollBtn.classList.remove('is-scrolling'), 650);
   }, { passive: true });
+  let scrollIdle;
+
+  /* ---------- scroll progress line ---------- */
+  const progress = $('.progress');
+  function updateProgress() {
+    if (!progress) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+  }
+  updateProgress();
 
   /* ---------- floating scroll button ---------- */
   const scrollBtn = $('#scroll-btn');
@@ -134,5 +155,81 @@
       entries.forEach(e => e.target.classList.toggle('is-active', e.isIntersecting));
     }, { rootMargin: '-35% 0px -35% 0px' });
     $$('.project').forEach(p => pio.observe(p));
+  }
+
+  /* ---------- stats count up when they appear ---------- */
+  const counters = $$('.stats b').map(el => {
+    const text = el.textContent;
+    const m = text.match(/^([^\dA-Za-z]*)(\d+(?:\.\d+)?)([^\d]*)$/);
+    return m ? { el, text, pre: m[1], num: parseFloat(m[2]), dec: (m[2].split('.')[1] || '').length, post: m[3] } : null;
+  }).filter(Boolean);
+  if (counters.length && !reduced && 'IntersectionObserver' in window) {
+    const fmt = (c, v) => c.pre + v.toFixed(c.dec) + c.post;
+    counters.forEach(c => { c.el.textContent = fmt(c, 0); });
+    const cio = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        const c = counters.find(x => x.el === e.target);
+        const t0 = performance.now(), dur = 1400;
+        const step = now => {
+          const k = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - k, 3);
+          c.el.textContent = k < 1 ? fmt(c, c.num * eased) : c.text;
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(c => cio.observe(c.el));
+  }
+
+  /* ---------- phone carousel counter ---------- */
+  const list = $('#project-list');
+  const count = $('#carousel-count span');
+  if (list && count) {
+    const items = $$('.project', list);
+    const sync = () => {
+      const x = list.scrollLeft + list.clientWidth * 0.3;
+      let i = 0;
+      items.forEach((it, n) => { if (it.offsetLeft - list.offsetLeft <= x) i = n; });
+      count.textContent = String(i + 1).padStart(2, '0');
+    };
+    list.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  }
+
+  /* ---------- desktop: VIEW cursor on project images + index hover preview ---------- */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.documentElement.classList.add('has-cursor');
+    const cur = document.createElement('div');
+    cur.className = 'cursor-view'; cur.setAttribute('aria-hidden', 'true'); cur.textContent = 'View';
+    const prev = document.createElement('div');
+    prev.className = 'hover-preview'; prev.setAttribute('aria-hidden', 'true');
+    document.body.append(cur, prev);
+
+    let mx = 0, my = 0, cx = 0, cy = 0, px = 0, py = 0;
+    window.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    const loop = () => {
+      const k = reduced ? 1 : 0.22;
+      cx += (mx - cx) * k; cy += (my - cy) * k;
+      px += (mx - px) * (reduced ? 1 : 0.14); py += (my - py) * (reduced ? 1 : 0.14);
+      cur.style.translate = `${cx}px ${cy}px`;
+      prev.style.translate = `${px}px ${py}px`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+
+    $$('.project .shot').forEach(shot => {
+      const demo = shot.closest('.project').querySelector('.btn-dark');
+      shot.addEventListener('pointerenter', () => { cx = mx; cy = my; cur.classList.add('on'); });
+      shot.addEventListener('pointerleave', () => cur.classList.remove('on'));
+      if (demo) shot.addEventListener('click', () => window.open(demo.href, '_blank', 'noopener'));
+    });
+
+    $$('.index-list a[data-preview]').forEach(a => {
+      const img = new Image(); img.src = a.dataset.preview; // preload
+      a.addEventListener('pointerenter', () => { px = mx; py = my; prev.style.backgroundImage = `url("${a.dataset.preview}")`; prev.classList.add('on'); });
+      a.addEventListener('pointerleave', () => prev.classList.remove('on'));
+    });
   }
 })();
