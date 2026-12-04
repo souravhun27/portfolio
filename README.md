@@ -11,6 +11,11 @@ assets/
   images/   (favicon, og-image.jpg link preview, profile-*.webp, project-*-800/1600.webp thumbnails)
 resume/
   resume.tex   (LaTeX source of the resume)
+work/
+  harbour.html, rogmitra.html, adshield.html, lumen.html   (case-study pages, generated)
+scripts/
+  build_case_studies.py   (writes work/*.html from the text inside it)
+sitemap.xml
 ```
 
 ## Run locally
@@ -39,3 +44,18 @@ git push -u origin main
 Repo → **Settings → Pages** → Source: **Deploy from a branch** → Branch: `main`, folder `/ (root)` → Save.
 Your site appears at `https://USERNAME.github.io/REPO/` after a minute. All paths are relative, so it works under a sub-path.
 (Naming the repo `USERNAME.github.io` serves it at the root domain.)
+
+## Case-study pages
+The four pages in `work/` are generated. To change their text, edit the `CASES` list in
+`scripts/build_case_studies.py`, then run `python3 scripts/build_case_studies.py` from the repository root.
+The script copies the header, footer and icons from `index.html`, so run it again after changing those.
+
+## Search and visitor stats
+- `sitemap.xml` lists every page. Submit `https://souravhun27.github.io/portfolio/sitemap.xml` in Google Search Console
+  (a `robots.txt` would have no effect, because GitHub Pages serves this site under `/portfolio/`, not the domain root).
+- Visitor stats: create a free account at goatcounter.com, then in `index.html` replace `YOURCODE` in the
+  commented GoatCounter script near the end of `<head>` and remove the comment markers around it.
+
+## Dark mode
+The site follows the visitor's light or dark setting automatically. Colours are CSS variables at the top of
+`css/style.css`; the dark values are in the "Dark mode" block near the end.
