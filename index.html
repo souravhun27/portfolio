@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 
   <script type="application/ld+json">
   {
@@ -100,7 +100,7 @@
       <div class="bento" data-stagger>
 
         <!-- About -->
-        <article class="card reveal about-card" data-tilt="3">
+        <article class="card reveal about-card">
           <div class="avatar">
             <img src="assets/images/profile.jpg?v=3" alt="Photo of Sourav, smiling, wearing glasses and a dark jacket with a lanyard, seated at a table by a staircase and large windows" width="1000" height="1000" decoding="async" fetchpriority="high">
           </div>
@@ -116,43 +116,26 @@
           </div>
         </article>
 
-        <!-- My Projects (stack) -->
-        <article class="card reveal projects-card" data-tilt="3">
+        <!-- My Projects (index) -->
+        <article class="card reveal projects-card">
           <h2 class="serif card-title">My Projects</h2>
 
-          <div class="stack" id="stack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Featured projects. Click, tap, swipe or use the arrow keys to shuffle.">
-            <article class="stack-card" data-pos="0">
-              <span class="tag-pill">React &middot; FastAPI &middot; Docker</span>
-              <h3>Harbour</h3>
-              <p>Multi-tenant platform for maintenance, staff routing, bookings and analytics.</p>
-            </article>
-            <article class="stack-card" data-pos="1">
-              <span class="tag-pill">PyTorch &middot; Captum &middot; SHAP</span>
-              <h3>RogMitra.AI</h3>
-              <p>Explainable disease predictor with calibrated top-3 diagnoses and per-symptom explanations.</p>
-            </article>
-            <article class="stack-card" data-pos="2">
-              <span class="tag-pill">PyTorch &middot; timm &middot; Flask</span>
-              <h3>AdShield</h3>
-              <p>Generate, detect and defend against adversarial attacks on ImageNet image classifiers.</p>
-            </article>
-            <article class="stack-card" data-pos="3">
-              <span class="tag-pill">FastAPI &middot; React &middot; RAG</span>
-              <h3>Lumen</h3>
-              <p>Semantic document intelligence: keyphrases, theme maps, AI briefs and chat with citations.</p>
-            </article>
-            <button class="swipe-btn" type="button" aria-label="Show next project"><svg aria-hidden="true"><use href="#i-swipe"/></svg></button>
-          </div>
+          <ol class="index-list">
+            <li><a href="#p-harbour"><span class="idx">01</span><span class="name">Harbour</span><span class="meta">React &middot; FastAPI &middot; Docker</span></a></li>
+            <li><a href="#p-rogmitra"><span class="idx">02</span><span class="name">RogMitra.AI</span><span class="meta">PyTorch &middot; Captum &middot; SHAP</span></a></li>
+            <li><a href="#p-adshield"><span class="idx">03</span><span class="name">AdShield</span><span class="meta">PyTorch &middot; timm &middot; Flask</span></a></li>
+            <li><a href="#p-lumen"><span class="idx">04</span><span class="name">Lumen</span><span class="meta">FastAPI &middot; React &middot; RAG</span></a></li>
+          </ol>
 
           <div class="stack-foot">
-            <p class="muted small" id="stack-status" aria-live="polite">1 / 4 &middot; tap or swipe to shuffle</p>
+            <p class="muted small">04 Projects</p>
             <a class="text-link" href="#projects">All projects <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
 
         <!-- Skills + Resume -->
         <div class="bento-right">
-          <article class="card reveal skills-card" data-tilt="3">
+          <article class="card reveal skills-card">
             <h2 class="serif card-title">Skills</h2>
             <ul class="chips" aria-label="Key skills">
               <li class="chip">Python</li><li class="chip">C++</li><li class="chip">JavaScript</li><li class="chip">TypeScript</li>
@@ -164,7 +147,7 @@
             </ul>
           </article>
 
-          <article class="card reveal resume-card" data-tilt="3">
+          <article class="card reveal resume-card">
             <h2 class="serif card-title">Resume</h2>
             <div class="resume-bar">
               <span>More details about my career</span>
@@ -181,7 +164,7 @@
       <h2 class="sr-only" id="bg-title">Skills, education, achievements and certifications</h2>
       <div class="trio" data-stagger>
 
-        <article class="card reveal" data-tilt="3">
+        <article class="card reveal">
           <h3 class="serif card-title">Education</h3>
           <ul class="timeline">
             <li>
@@ -197,7 +180,7 @@
           </ul>
         </article>
 
-        <article class="card reveal" data-tilt="3">
+        <article class="card reveal">
           <h3 class="serif card-title">Achievements</h3>
           <ul class="timeline">
             <li>
@@ -215,7 +198,7 @@
           </ul>
         </article>
 
-        <article class="card reveal" data-tilt="3">
+        <article class="card reveal">
           <h3 class="serif card-title">Certifications</h3>
           <ul class="timeline">
             <li><div class="tl-head"><strong>Next-Gen Workplace Automation with GenAI</strong><time>2026</time></div><p class="muted">Coursera</p></li>
@@ -228,7 +211,7 @@
 
       </div>
 
-      <article class="card reveal skills-card all-skills" data-tilt="2">
+      <article class="card reveal skills-card all-skills">
         <h3 class="serif card-title">Technical Skills</h3>
         <div class="skill-groups">
           <div class="skill-group"><h4>Languages</h4><ul class="chips"><li class="chip">Python</li><li class="chip">C++</li><li class="chip">C</li><li class="chip">JavaScript</li><li class="chip">TypeScript</li><li class="chip">SQL</li></ul></div>
@@ -253,7 +236,7 @@
 
         <div class="project-list" data-stagger>
 
-          <article class="card reveal project tone-gray" data-tilt="2">
+          <article id="p-harbour" class="card reveal project tone-gray">
             <ul class="tags" aria-label="Technologies"><li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li></ul>
             <h3 class="serif">Harbour &mdash; Building &amp; Space Operations Platform</h3>
             <figure class="shot"><img src="assets/images/project-harbour.jpg?v=3" alt="Harbour banner: Spaces, Running Smoothly, with the app on a laptop showing maintenance requests, a floor plan and a status timeline" width="1600" height="900" loading="lazy" decoding="async"></figure>
@@ -261,7 +244,7 @@
             <a class="btn btn-dark" href="https://harbour-0j6b.onrender.com/" target="_blank" rel="noopener noreferrer">View Project <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
 
-          <article class="card reveal project tone-lavender" data-tilt="2">
+          <article id="p-rogmitra" class="card reveal project tone-lavender">
             <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>Captum</li><li>SHAP</li><li>Streamlit</li></ul>
             <h3 class="serif">RogMitra.AI &mdash; Explainable Disease Prediction</h3>
             <figure class="shot"><img src="assets/images/project-rogmitra.jpg?v=3" alt="RogMitra.AI banner: Explainable Disease Prediction, with the app on a laptop showing top-3 predictions, symptom contributions, uncertainty and a red-flag alert" width="1600" height="900" loading="lazy" decoding="async"></figure>
@@ -269,7 +252,7 @@
             <a class="btn btn-dark" href="https://rogmitra-ai-hun.streamlit.app/" target="_blank" rel="noopener noreferrer">View Project <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
 
-          <article class="card reveal project tone-gray" data-tilt="2">
+          <article id="p-adshield" class="card reveal project tone-gray">
             <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>timm</li><li>Flask</li><li>OpenCV</li></ul>
             <h3 class="serif">AdShield &mdash; Adversarial Attack, Detection &amp; Defence</h3>
             <figure class="shot"><img src="assets/images/project-adshield.jpg?v=3" alt="AdShield banner: Adversarial Attack, Detection &amp; Defence, with the app on a laptop comparing an original dog photo, its PGD adversarial version and the perturbation map" width="1600" height="900" loading="lazy" decoding="async"></figure>
@@ -277,7 +260,7 @@
             <a class="btn btn-dark" href="https://youtu.be/fIo1QrQHR6c" target="_blank" rel="noopener noreferrer">View Project <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
 
-          <article class="card reveal project tone-lavender" data-tilt="2">
+          <article id="p-lumen" class="card reveal project tone-lavender">
             <ul class="tags" aria-label="Technologies"><li>FastAPI</li><li>React</li><li>ONNX</li><li>RAG</li><li>Gemini</li></ul>
             <h3 class="serif">Lumen &mdash; Semantic Document Intelligence</h3>
             <figure class="shot"><img src="assets/images/project-lumen.jpg?v=1" alt="Lumen banner: Semantic Document Intelligence, with the app showing a keyphrase constellation map and ranked keyphrases" width="1600" height="900" loading="lazy" decoding="async"></figure>
@@ -295,7 +278,7 @@
     <!-- ============ RESUME ============ -->
     <section id="resume" class="section" aria-labelledby="resume-title">
       <div class="resume-grid" data-stagger>
-        <article class="card reveal" data-tilt="3">
+        <article class="card reveal">
           <h2 class="serif card-title" id="resume-title">Resume</h2>
           <p class="muted resume-copy">A one-page overview of my education, projects, skills and certifications.</p>
           <div class="resume-bar">
@@ -305,7 +288,7 @@
           <a class="text-link" href="assets/resume.pdf?v=3" download>Download PDF <svg class="arrow" aria-hidden="true"><use href="#i-download"/></svg></a>
         </article>
 
-        <article class="card reveal" data-tilt="3">
+        <article class="card reveal">
           <h2 class="serif card-title">Let's connect</h2>
           <ul class="contact-list">
             <li><a href="mailto:souravhun@gmail.com"><span class="icon-btn static"><span><svg aria-hidden="true"><use href="#i-mail"/></svg></span></span>souravhun@gmail.com</a></li>
