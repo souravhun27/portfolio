@@ -200,7 +200,7 @@ def page(c, nxt):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
   <title>{c['name']} — {plain_title} · Sourav</title>
   <meta name="description" content="{desc}">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">

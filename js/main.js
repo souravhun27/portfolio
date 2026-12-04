@@ -235,4 +235,26 @@
       a.addEventListener('pointerleave', () => prev.classList.remove('on'));
     });
   }
+
+  /* ---------- light / dark toggle ---------- */
+  const themeBtn = $('#theme-btn');
+  if (themeBtn) {
+    const root = document.documentElement;
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
+    const label = () => themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+    const metas = $$('meta[name="theme-color"]');
+    const syncMeta = () => metas.forEach(m => m.setAttribute('content', isDark() ? '#0c0c0c' : '#ffffff'));
+    label();
+    if (root.dataset.theme) syncMeta();
+    themeBtn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.classList.add('theme-anim');
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) { /* private mode: choice lasts this visit */ }
+      label(); syncMeta();
+      setTimeout(() => root.classList.remove('theme-anim'), 400);
+    });
+    systemDark.addEventListener('change', () => { if (!root.dataset.theme) label(); });
+  }
 })();
