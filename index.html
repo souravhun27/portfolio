@@ -8,7 +8,9 @@
   <title>Sourav · AI/ML &amp; Web Developer</title>
   <meta name="description" content="Portfolio of Sourav, B.Tech CSE (AI) student at Bennett University. End-to-end AI products in adversarial robustness, explainable healthcare AI, NLP and full-stack web, built with PyTorch, LangChain, FastAPI and React.">
   <meta name="author" content="Sourav">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sourav · AI/ML &amp; Web Developer">
@@ -30,23 +32,47 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sourav",
-    "jobTitle": "AI/ML & Web Developer",
-    "email": "mailto:souravhun@gmail.com",
-    "alumniOf": "Bennett University",
-    "sameAs": [
-      "https://github.com/souravhun27",
-      "https://www.linkedin.com/in/sourav-4809a3269/",
-      "https://medium.com/@souravhun"
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sourav",
+  "url": "https://souravhun27.github.io/portfolio/",
+  "image": "https://souravhun27.github.io/portfolio/assets/images/profile-1000.webp",
+  "jobTitle": "AI/ML & Web Developer",
+  "description": "B.Tech CSE (AI) student building end-to-end AI products: adversarial robustness, explainable healthcare AI, NLP and full-stack web.",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Bennett University",
+    "address": "Greater Noida, India"
+  },
+  "email": "mailto:souravhun@gmail.com",
+  "sameAs": [
+    "https://github.com/souravhun27",
+    "https://www.linkedin.com/in/sourav-4809a3269/",
+    "https://medium.com/@souravhun"
+  ],
+  "knowsAbout": [
+    "Machine Learning",
+    "Deep Learning",
+    "Natural Language Processing",
+    "Generative AI",
+    "Retrieval-Augmented Generation",
+    "Explainable AI",
+    "Adversarial Machine Learning",
+    "PyTorch",
+    "FastAPI",
+    "React"
+  ]
+}
   </script>
+
+  <!-- Visitor stats (GoatCounter, free and cookie-free). To turn on: create an account at goatcounter.com,
+       replace YOURCODE below with your site code, and remove the comment markers around the script.
+  <script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  -->
 </head>
 <body>
 
@@ -102,8 +128,18 @@
   <main id="main">
 
     <!-- ============ HOME ============ -->
-    <section id="home" class="section" aria-labelledby="about-title">
-      <h1 class="sr-only">Sourav, AI/ML and Web Developer</h1>
+    <section id="home" class="section" aria-label="Home">
+      <div class="hero">
+        <p class="hero-kicker"><span>Portfolio &middot; 2026</span><span>AI/ML &amp; Web Developer</span></p>
+        <h1 class="hero-name" aria-label="Sourav, AI/ML and Web Developer"><span aria-hidden="true">S</span><span aria-hidden="true">o</span><span aria-hidden="true">u</span><span aria-hidden="true">r</span><span aria-hidden="true">a</span><span aria-hidden="true">v</span></h1>
+        <div class="hero-row">
+          <p class="hero-line">I build end-to-end AI products, from data and models to explainability, evaluation and deployment.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-dark" href="#projects">View work <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-soft" href="assets/resume.pdf?v=3" target="_blank" rel="noopener noreferrer">Resume <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
 
       <div class="bento" data-stagger>
 
@@ -190,6 +226,7 @@
               <a class="btn btn-dark" href="https://harbour-0j6b.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <a class="btn btn-soft" href="https://github.com/souravhun27/harbour" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
+            <a class="text-link case-link" href="work/harbour.html">Read case study <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <p class="demo-note">Free hosting: may take about a minute to wake up.</p>
           </article>
 
@@ -203,6 +240,7 @@
               <a class="btn btn-dark" href="https://rogmitra-ai-hun.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <a class="btn btn-soft" href="https://github.com/souravhun27/rogmitra-ai" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
+            <a class="text-link case-link" href="work/rogmitra.html">Read case study <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <p class="demo-note">If the app is asleep, click the wake-up button on its page.</p>
           </article>
 
@@ -216,6 +254,7 @@
               <a class="btn btn-dark" href="https://youtu.be/fIo1QrQHR6c" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <a class="btn btn-soft" href="https://github.com/souravhun27/adversarial-shield" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
+            <a class="text-link case-link" href="work/adshield.html">Read case study <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
 
           <article id="p-lumen" class="card reveal project tone-lavender">
@@ -228,6 +267,7 @@
               <a class="btn btn-dark" href="https://lumen-sjc5.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <a class="btn btn-soft" href="https://github.com/souravhun27/lumen" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
+            <a class="text-link case-link" href="work/lumen.html">Read case study <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <p class="demo-note">Free hosting: may take about a minute to wake up.</p>
           </article>
 
@@ -330,6 +370,13 @@
       </div>
     </section>
 
+    <!-- ============ CONTACT CTA ============ -->
+    <section class="cta reveal" aria-labelledby="cta-title">
+      <p class="cta-kicker">Have a role or project in mind?</p>
+      <h2 class="serif cta-title" id="cta-title"><a href="mailto:souravhun@gmail.com">Let&rsquo;s work <span class="nowrap">together&nbsp;<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></h2>
+      <p class="cta-mail"><a href="mailto:souravhun@gmail.com">souravhun@gmail.com</a></p>
+    </section>
+
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -346,6 +393,6 @@
 
 <button class="scroll-btn" id="scroll-btn" type="button" aria-label="Scroll to next section"><svg aria-hidden="true"><use href="#i-chevrons"/></svg></button>
 
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>

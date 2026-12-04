@@ -14,7 +14,7 @@
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* ---------- headings rise from behind a line ---------- */
-  $$('.card-title, .about-text h2, .intro-card h2, .project h3').forEach(h => {
+  $$('.card-title, .about-text h2, .intro-card h2, .project h3, .cs-section h2').forEach(h => {
     h.classList.add('rise');
     h.innerHTML = `<span class="rise-in">${h.innerHTML}</span>`;
   });
@@ -53,7 +53,7 @@
   const navLinks = $$('a[data-nav]', navList);
   const underline = $('.nav-underline', navList);
   const menuBtn  = $('#menu-btn');
-  const sections = ['home', 'projects', 'about', 'resume'].map(id => document.getElementById(id));
+  const sections = ['home', 'projects', 'about', 'resume'].map(id => document.getElementById(id)).filter(Boolean);
   let activeId = 'home';
 
   function moveUnderline(link) {
@@ -101,6 +101,7 @@
   document.addEventListener('click', e => { if (!e.target.closest('.navbar')) closeMenu(); });
 
   function pickActive() {
+    if (!sections.length) return;
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     if (atBottom) return setActive('resume');
     const line = window.innerHeight * 0.4;
@@ -108,12 +109,13 @@
     sections.forEach(s => { if (s && s.getBoundingClientRect().top <= line) current = s.id; });
     if (current !== activeId) setActive(current);
   }
-  setActive('home');
+  if (sections.length) setActive('home');
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => { pickActive(); updateScrollBtn(); updateProgress(); ticking = false; });
+    if (!scrollBtn) return;
     scrollBtn.classList.add('is-scrolling');
     clearTimeout(scrollIdle);
     scrollIdle = setTimeout(() => scrollBtn.classList.remove('is-scrolling'), 650);
@@ -136,11 +138,12 @@
     return sections.find(s => s && s.getBoundingClientRect().top > line + 40);
   }
   function updateScrollBtn() {
+    if (!scrollBtn) return;
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
     scrollBtn.classList.toggle('up', atBottom);
     scrollBtn.setAttribute('aria-label', atBottom ? 'Scroll back to top' : 'Scroll to next section');
   }
-  scrollBtn.addEventListener('click', () => {
+  if (scrollBtn) scrollBtn.addEventListener('click', () => {
     const behavior = reduced ? 'auto' : 'smooth';
     if (scrollBtn.classList.contains('up')) return window.scrollTo({ top: 0, behavior });
     const next = nextSection();
