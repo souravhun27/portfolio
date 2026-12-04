@@ -427,3 +427,119 @@ svg[aria-hidden="true"] { width: 1em; height: 1em; flex: none; }
 @media print {
   .ambient, .scroll-btn, .site-header { display: none; }
 }
+
+/* =========================================================
+   Editorial theme — square corners, hairlines, monochrome,
+   uppercase labels, calm motion. Overrides the rules above.
+   ========================================================= */
+:root { --radius: 0; --radius-sm: 0; --line: #e4e4e4; --gap: 28px; }
+:focus-visible { border-radius: 0; }
+
+/* no decorative bubbles or grain */
+.ambient { display: none; }
+.resume-bar::before, .stack-card::before { display: none; }
+
+/* square everything */
+.card, .card-plain, .navbar, .btn, .chip, .tags li, .meta-chips li, .avatar, .shot,
+.resume-bar, .icon-btn > span, .icon-btn.small > span, .scroll-btn, .menu-btn,
+.nav-links, .nav-links a, .skip-link, .tag-pill, .nav-underline { border-radius: 0; }
+
+/* cards become plain sections divided by a hairline */
+.card {
+  background: transparent; border: 0; border-top: 1px solid var(--ink);
+  padding: 22px 0 8px; transform: none; box-shadow: none; will-change: auto;
+}
+.card:hover, .card.tilting, .card.in:hover, .card.in.tilting { box-shadow: none; translate: 0 0; border-color: var(--ink); }
+.tone-gray, .tone-lavender { background: transparent; border-color: var(--ink); }
+.about-card { padding: 22px 0 8px; }
+
+/* navbar: flat bar with a bottom rule */
+.site-header { top: 0; }
+.navbar { background: rgba(255, 255, 255, .96); border: 0; border-bottom: 1px solid var(--ink); padding-left: 0; padding-right: 0; }
+.site-header.scrolled .navbar { box-shadow: none; }
+.logo { font-family: var(--serif); text-transform: uppercase; letter-spacing: .18em; font-size: 1.45rem; }
+.logo:hover { letter-spacing: .24em; }
+.nav-links a { font-size: .78rem; font-weight: 500; text-transform: uppercase; letter-spacing: .16em; color: #8a8a8a; }
+.nav-underline { height: 1px; bottom: 10px; }
+.icon-btn > span { background: transparent; border: 1px solid var(--line-strong); width: 34px; height: 34px; font-size: 1rem; }
+.icon-btn:hover > span { transform: none; background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* type: bigger serif titles, small spaced uppercase labels */
+.card-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; margin-bottom: 22px; }
+.about-text h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; margin-bottom: 16px; }
+.intro-card h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.12; }
+.project h3 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); line-height: 1.12; }
+.role, .meta-chips li, .tags li, .chip, .btn, .text-link, .tag-pill, .stack-foot .small,
+.tl-head time, .site-footer, .contact-list a, .resume-bar > span {
+  text-transform: uppercase; letter-spacing: .14em; font-size: .74rem; font-weight: 500;
+}
+.role::before { display: none; }
+.role { color: #8a8a8a; margin-bottom: 14px; }
+.contact-list a { font-size: .8rem; }
+.skill-group h4 { letter-spacing: .18em; font-size: .72rem; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+
+/* chips + tags: outlined, flat */
+.chip { background: transparent; border: 1px solid var(--line-strong); color: var(--ink); padding: 6px 12px; }
+.chip:hover, .chip:active { background: var(--ink); color: #fff; border-color: var(--ink); transform: none; box-shadow: none; animation: none; }
+.js .chip { scale: 1; translate: 0 6px; }
+.meta-chips li { border-color: var(--ink); color: var(--ink); padding: 5px 12px; }
+.tags li { background: transparent; border-color: var(--line-strong); padding: 4px 10px; }
+.tags li:hover { transform: none; background: transparent; }
+
+/* buttons: solid black, or white with a black outline */
+.btn { min-height: 46px; padding: 0 22px; gap: 12px; }
+.btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn-soft, .btn-white { background: #fff; color: var(--ink); border-color: var(--ink); }
+.btn-dark:hover { background: #fff; color: var(--ink); box-shadow: none; transform: none; }
+.btn-soft:hover, .btn-white:hover { background: var(--ink); color: #fff; transform: none; }
+.btn:active { transform: none; }
+
+/* images */
+.avatar { background: #f2f2f2; }
+.shot { background: #0d0d0d; }
+.shot::after { box-shadow: none; }
+.project:hover .shot img, .project.is-active .shot img { transform: scale(1.03); }
+.about-card:hover .avatar img { transform: scale(1.02); }
+
+/* project index (replaces the swipe stack) */
+.index-list { counter-reset: none; border-top: 1px solid var(--line); }
+.index-list a {
+  display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: baseline; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--line); transition: padding .4s var(--ease);
+}
+.index-list a:hover { padding-left: 8px; }
+.index-list .idx { font-size: .72rem; letter-spacing: .14em; color: #8a8a8a; font-variant-numeric: tabular-nums; }
+.index-list .name { font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.7rem); line-height: 1.1; }
+.index-list .meta { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: #8a8a8a; text-align: right; }
+.stack-foot { margin-top: 14px; }
+@media (max-width: 480px) { .index-list .meta { display: none; } .index-list a { grid-template-columns: 2.6rem 1fr; } }
+
+/* timeline + resume bar */
+.timeline li { border-left-width: 1px; }
+.resume-bar { background: var(--ink); padding: 12px 12px 12px 20px; }
+.resume-bar .btn-white { border-color: #fff; }
+.resume-bar .btn-white:hover { background: transparent; color: #fff; }
+
+/* calmer motion */
+.js .reveal { translate: 0 14px; }
+.card { transition: translate .9s ease, opacity 1s ease; }
+.contact-list a:hover { transform: none; text-decoration: underline; text-underline-offset: 4px; }
+.scroll-btn { box-shadow: none; }
+.scroll-btn:hover { transform: none; }
+
+/* footer */
+.site-footer { border-top: 1px solid var(--ink); }
+
+/* phone nav dropdown */
+@media (max-width: 759px) {
+  .navbar { padding-left: 0; padding-right: 0; }
+  .nav-links { border: 1px solid var(--ink); box-shadow: none; }
+  .nav-links a.active { background: transparent; text-decoration: underline; text-underline-offset: 6px; }
+}
+@media (max-width: 420px) { .card, .navbar { border-radius: 0; } }
+@media (hover: none) {
+  .chip:hover { background: transparent; color: var(--ink); }
+  .icon-btn:hover > span { background: transparent; color: var(--ink); }
+}
+.index-list { list-style: none; padding: 0; margin: 0; }
+.about-card { border-top: 0; padding-top: 10px; }
