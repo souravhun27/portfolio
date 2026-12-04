@@ -702,3 +702,14 @@ html.theme-anim, html.theme-anim * { transition: background-color .35s ease, col
   .hero-name { font-size: clamp(5rem, 11vw, 8.75rem); letter-spacing: .14em; margin-bottom: 26px; }
   .hero-line { font-size: 1.2rem; }
 }
+
+/* hero on phones: name spans edge to edge, equal-width buttons */
+@media (max-width: 759px) {
+  .hero { padding-top: 22px; }
+  .hero-kicker { font-size: .66rem; letter-spacing: .18em; }
+  .hero-name { justify-content: space-between; letter-spacing: 0; font-size: 21.5vw; margin: 14px 0 20px; }
+  .hero-line { font-size: 1.05rem; }
+  .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-ctas .btn { width: 100%; padding: 0 12px; }
+}
+.hero-kicker { flex-wrap: wrap; row-gap: 4px; } .hero-kicker span { white-space: nowrap; }
