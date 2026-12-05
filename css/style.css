@@ -421,7 +421,7 @@ svg[aria-hidden="true"] { width: 1em; height: 1em; flex: none; }
 .index-list .name { font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.7rem); line-height: 1.1; }
 .index-list .meta { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: right; }
 .stack-foot { margin-top: 14px; }
-@media (max-width: 480px) { .index-list .meta { display: none; } .index-list a { grid-template-columns: 2.6rem 1fr; } }
+@media (max-width: 480px) { .index-list a { grid-template-columns: 2.6rem 1fr; row-gap: 2px; } .index-list .meta { grid-column: 2; text-align: left; } }
 
 /* timeline + resume bar */
 .timeline li { border-left-width: 1px; }
@@ -495,13 +495,11 @@ svg[aria-hidden="true"] { width: 1em; height: 1em; flex: none; }
 .hover-preview { width: 260px; aspect-ratio: 16 / 9; margin: -74px 0 0 24px; background: #0d0d0d center / cover no-repeat; border: 1px solid var(--ink); scale: .92; }
 .hover-preview.on { opacity: 1; scale: 1; }
 .has-cursor .project .shot { cursor: none; }
-.carousel-count { display: none; }
 
 /* ---------- phones ---------- */
 @media (max-width: 759px) {
   /* 2. full-screen menu */
   .navbar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--paper); }
-  .nav-right .socials { display: none; }
   .nav-links {
     position: fixed; top: calc(var(--nav-h) + 1px); left: 0; right: 0; bottom: 0;
     display: flex; flex-direction: column; padding: 18px 16px 28px; gap: 0;
@@ -529,19 +527,7 @@ svg[aria-hidden="true"] { width: 1em; height: 1em; flex: none; }
   /* 3. scroll button tucked in */
   .scroll-btn { width: 40px; height: 40px; right: 10px; bottom: 10px; }
 
-  /* 4. swipeable project carousel */
-  .project-list {
-    display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 16px;
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-    margin: 0 -16px; padding: 0 16px 6px; scroll-padding: 0 16px; scrollbar-width: none;
-    align-items: start;
-  }
-  .project-list::-webkit-scrollbar { display: none; }
-  .project-list > .project { scroll-snap-align: start; }
-  .carousel-count { display: block; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: -8px; }
-  .carousel-count span { color: var(--ink); }
 }
-@media (max-width: 420px) { .project-list { margin: 0 -12px; padding: 0 12px 6px; scroll-padding: 0 12px; } }
 @media (min-width: 760px) { .menu-socials { display: none; } }
 
 /* reduced motion: show everything immediately */
@@ -671,7 +657,6 @@ html.theme-anim, html.theme-anim * { transition: background-color .35s ease, col
 
 /* 2. local time */
 .ist-time { font-variant-numeric: tabular-nums; }
-@media (max-width: 759px) { .kicker-time { display: none; } }
 
 /* 1. giant footer wordmark */
 .wordmark {
@@ -751,3 +736,23 @@ html.theme-anim, html.theme-anim * { transition: background-color .35s ease, col
   .site-footer { flex-direction: column; align-items: flex-start; gap: 10px; }
   .site-footer p { white-space: nowrap; font-size: .68rem; }
 }
+
+/* =========================================================
+   Consistent across phone, tablet and desktop
+   ========================================================= */
+.nav-right .socials { display: none; }
+
+/* outlined project numbers on every screen size */
+.project-list { counter-reset: look; }
+.project { counter-increment: look; }
+.project::before {
+  content: counter(look, decimal-leading-zero);
+  font-family: var(--serif); font-size: clamp(4rem, 14vw, 7.5rem); line-height: .8;
+  color: transparent; -webkit-text-stroke: 1px var(--ink);
+}
+@media (max-width: 899px) { .project { padding: 28px 0 36px; } }
+
+/* the same tall portrait everywhere */
+.avatar { aspect-ratio: 4 / 5; }
+.avatar img { object-position: 50% 0; }
+@media (min-width: 600px) { .avatar { aspect-ratio: 3 / 4; } }

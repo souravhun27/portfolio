@@ -187,20 +187,6 @@
     counters.forEach(c => cio.observe(c.el));
   }
 
-  /* ---------- phone carousel counter ---------- */
-  const list = $('#project-list');
-  const count = $('#carousel-count span');
-  if (list && count) {
-    const items = $$('.project', list);
-    const sync = () => {
-      const x = list.scrollLeft + list.clientWidth * 0.3;
-      let i = 0;
-      items.forEach((it, n) => { if (it.offsetLeft - list.offsetLeft <= x) i = n; });
-      count.textContent = String(i + 1).padStart(2, '0');
-    };
-    list.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-  }
-
   /* ---------- desktop: VIEW cursor on project images + index hover preview ---------- */
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.documentElement.classList.add('has-cursor');
