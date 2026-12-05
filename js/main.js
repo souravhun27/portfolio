@@ -257,4 +257,61 @@
     });
     systemDark.addEventListener('change', () => { if (!root.dataset.theme) label(); });
   }
+
+  /* ---------- local time in Greater Noida (IST) ---------- */
+  const times = $$('.ist-time');
+  if (times.length && window.Intl) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+    const tick = () => { const t = fmt.format(new Date()) + ' IST'; times.forEach(el => { el.textContent = t; }); };
+    tick();
+    setInterval(tick, 20000);
+  }
+
+  /* ---------- rotating role word in the hero ---------- */
+  const rot = $('.rotator');
+  if (rot) {
+    const words = $$('span', rot);
+    let i = 0;
+    const size = () => { rot.style.width = `${words[i].getBoundingClientRect().width}px`; };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size); else size();
+    window.addEventListener('resize', size);
+    if (!reduced && words.length > 1) {
+      setInterval(() => {
+        if (document.hidden) return;
+        const out = words[i];
+        out.classList.remove('is-on'); out.classList.add('is-out');
+        i = (i + 1) % words.length;
+        words[i].classList.remove('is-out'); words[i].classList.add('is-on');
+        size();
+        setTimeout(() => out.classList.remove('is-out'), 650);
+      }, 2600);
+    }
+  }
+
+  /* ---------- magnetic buttons (desktop) ---------- */
+  if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.btn, .contact-list .icon-btn > span, .nav-right .icon-btn > span').forEach(el => {
+      el.classList.add('magnetic');
+      const zone = el.closest('a, button') || el;
+      zone.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.25;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.35;
+        el.classList.add('pulling');
+        el.style.translate = `${Math.max(-10, Math.min(10, dx)).toFixed(1)}px ${Math.max(-8, Math.min(8, dy)).toFixed(1)}px`;
+      });
+      zone.addEventListener('pointerleave', () => { el.classList.remove('pulling'); el.style.translate = ''; });
+    });
+  }
+
+  /* ---------- first-visit intro: remove once it has lifted ---------- */
+  const intro = $('.intro');
+  if (intro) {
+    if (document.documentElement.classList.contains('intro-on')) {
+      intro.addEventListener('animationend', e => { if (e.animationName === 'intro-lift') intro.remove(); });
+      setTimeout(() => intro.remove(), 3200);
+    } else {
+      intro.remove();
+    }
+  }
 })();

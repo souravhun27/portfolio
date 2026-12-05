@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');sessionStorage.setItem('intro','1');}}catch(e){}try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 
   <title>Sourav · AI/ML &amp; Web Developer</title>
   <meta name="description" content="Portfolio of Sourav, B.Tech CSE (AI) student at Bennett University. End-to-end AI products in adversarial robustness, explainable healthcare AI, NLP and full-stack web, built with PyTorch, LangChain, FastAPI and React.">
@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=15">
 
   <script type="application/ld+json">
 {
@@ -89,6 +89,8 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
 </svg>
 
+<div class="intro" aria-hidden="true"><p><span>Sourav</span><span>Portfolio &mdash; 2026</span></p></div>
+
 <a class="skip-link" href="#main">Skip to content</a>
 
 <div class="page">
@@ -133,10 +135,10 @@
     <!-- ============ HOME ============ -->
     <section id="home" class="section" aria-label="Home">
       <div class="hero">
-        <p class="hero-kicker"><span>Portfolio &middot; 2026</span><span>AI/ML &amp; Web Developer</span></p>
+        <p class="hero-kicker"><span>Portfolio &middot; 2026</span><span class="kicker-time">Greater Noida &middot; <time class="ist-time">IST</time></span><span>AI/ML &amp; Web Developer</span></p>
         <h1 class="hero-name" aria-label="Sourav, AI/ML and Web Developer"><span aria-hidden="true">S</span><span aria-hidden="true">o</span><span aria-hidden="true">u</span><span aria-hidden="true">r</span><span aria-hidden="true">a</span><span aria-hidden="true">v</span></h1>
         <div class="hero-row">
-          <p class="hero-line">I build end-to-end AI products, from data and models to explainability, evaluation and deployment.</p>
+          <p class="hero-line"><span class="sr-only">I build end-to-end AI products, NLP tools and web platforms, from data and models to evaluation and deployment.</span><span aria-hidden="true">I build end-to-end <span class="rotator"><span class="is-on">AI products</span><span>NLP tools</span><span>web platforms</span></span>, from data and models to evaluation and deployment.</span></p>
           <div class="hero-ctas">
             <a class="btn btn-dark" href="#projects">View work <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-soft" href="assets/resume.pdf?v=3" target="_blank" rel="noopener noreferrer">Resume <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -144,12 +146,16 @@
         </div>
       </div>
 
+      <p class="section-label"><span>01</span> &mdash; About</p>
       <div class="bento" data-stagger>
 
         <!-- About -->
         <article class="card reveal about-card">
           <div class="avatar">
-            <img src="assets/images/profile-1000.webp?v=2" srcset="assets/images/profile-480.webp?v=2 480w, assets/images/profile-1000.webp?v=2 1000w" sizes="(min-width: 600px) 220px, calc(100vw - 32px)" alt="Photo of Sourav, smiling, wearing glasses and an olive shirt, seated at a table in a café" width="1000" height="1000" decoding="async" fetchpriority="high">
+            <picture>
+              <source media="(min-width: 900px)" srcset="assets/images/profile-portrait-450.webp 450w, assets/images/profile-portrait-600.webp 600w" sizes="300px" width="600" height="800">
+              <img src="assets/images/profile-1000.webp?v=2" srcset="assets/images/profile-480.webp?v=2 480w, assets/images/profile-1000.webp?v=2 1000w" sizes="(min-width: 600px) 220px, calc(100vw - 32px)" alt="Photo of Sourav, smiling, wearing glasses and an olive shirt, seated at a table in a café" width="1000" height="1000" decoding="async" fetchpriority="high">
+            </picture>
           </div>
           <div class="about-text">
             <p class="role">Sourav &middot; AI/ML &amp; Web Developer</p>
@@ -210,6 +216,7 @@
 
     <!-- ============ PROJECTS ============ -->
     <section id="projects" class="section projects-section" aria-labelledby="projects-title">
+      <p class="section-label"><span>02</span> &mdash; Projects</p>
       <div class="projects-layout">
 
         <aside class="card reveal intro-card">
@@ -278,6 +285,7 @@
     <!-- ============ ABOUT: education, achievements, certifications ============ -->
     <section id="about" class="section" aria-labelledby="bg-title">
       <h2 class="sr-only" id="bg-title">Skills, education, achievements and certifications</h2>
+      <p class="section-label"><span>03</span> &mdash; Background</p>
       <div class="trio" data-stagger>
 
         <article class="card reveal">
@@ -344,6 +352,7 @@
 
     <!-- ============ RESUME ============ -->
     <section id="resume" class="section" aria-labelledby="resume-title">
+      <p class="section-label"><span>04</span> &mdash; Resume &amp; contact</p>
       <div class="resume-grid" data-stagger>
         <article class="card reveal">
           <h2 class="serif card-title" id="resume-title">Resume</h2>
@@ -378,7 +387,7 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
-    <p>&copy;<span id="year">2026</span> Sourav</p>
+    <p>&copy;<span id="year">2026</span> Sourav <span class="foot-time">&middot; Greater Noida &middot; <time class="ist-time">IST</time></span></p>
     <ul class="socials" aria-label="Footer social links">
       <li><a class="icon-btn small" href="https://github.com/souravhun27" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span><svg aria-hidden="true"><use href="#i-github"/></svg></span></a></li>
       <li><a class="icon-btn small" href="https://www.linkedin.com/in/sourav-4809a3269/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span><svg aria-hidden="true"><use href="#i-linkedin"/></svg></span></a></li>
@@ -388,8 +397,10 @@
   </footer>
 </div>
 
+<div class="wordmark" aria-hidden="true">Sourav</div>
+
 <button class="scroll-btn" id="scroll-btn" type="button" aria-label="Scroll to next section"><svg aria-hidden="true"><use href="#i-chevrons"/></svg></button>
 
-<script src="js/main.js?v=6" defer></script>
+<script src="js/main.js?v=7" defer></script>
 </body>
 </html>

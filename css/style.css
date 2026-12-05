@@ -670,3 +670,98 @@ html.theme-anim, html.theme-anim * { transition: background-color .35s ease, col
   .hero-ctas .btn { width: 100%; padding: 0 12px; }
 }
 .hero-kicker { flex-wrap: wrap; row-gap: 4px; } .hero-kicker span { white-space: nowrap; }
+
+/* =========================================================
+   Signature details
+   ========================================================= */
+
+/* 3. selection colour */
+::selection { background: var(--ink); color: var(--paper); }
+
+/* 4. section numbers */
+.section-label { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: clamp(28px, 5vw, 56px) 0 14px; }
+.section-label span { color: var(--ink); }
+#home .section-label { margin-top: 28px; }
+
+/* 2. local time */
+.ist-time { font-variant-numeric: tabular-nums; }
+@media (max-width: 759px) { .kicker-time { display: none; } }
+
+/* 1. giant footer wordmark */
+.wordmark {
+  font-family: var(--serif); text-transform: uppercase; text-align: center; color: var(--ink);
+  font-size: 25.5vw; line-height: .78; letter-spacing: .02em; white-space: nowrap;
+  height: .56em; overflow: hidden; margin-top: 18px; user-select: none; pointer-events: none;
+}
+
+/* 5. editorial portrait on desktop */
+.avatar picture { display: block; width: 100%; height: 100%; }
+@media (min-width: 900px) {
+  .about-card { grid-template-columns: 300px 1fr; align-items: start; gap: 48px; }
+  .avatar { aspect-ratio: 3 / 4; }
+  .avatar img { object-position: 50% 0; }
+  .about-text { padding-top: 8px; }
+}
+
+/* 6. lookbook projects on desktop */
+@media (min-width: 900px) {
+  .projects-layout { grid-template-columns: 1fr; }
+  .intro-card { position: static; min-height: 0; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .intro-card h2 { max-width: 24ch; }
+  .project-list { counter-reset: look; gap: 0; }
+  .project {
+    counter-increment: look; position: relative;
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 48px; row-gap: 16px;
+    align-items: start; align-content: start; padding: 40px 0 48px;
+  }
+  .project > * { grid-column: 2; }
+  .project > .shot { grid-column: 1; grid-row: 1 / span 8; }
+  .project::before {
+    content: counter(look, decimal-leading-zero); grid-column: 2; grid-row: 1;
+    font-family: var(--serif); font-size: clamp(5rem, 8vw, 7.5rem); line-height: .8;
+    color: transparent; -webkit-text-stroke: 1px var(--ink); margin-bottom: 4px;
+  }
+  .project:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .project:nth-child(even) > * { grid-column: 1; }
+  .project:nth-child(even) > .shot { grid-column: 2; }
+  .project:nth-child(even)::before { grid-column: 1; }
+  .project .stats { width: 100%; }
+}
+
+/* 7. first-visit intro curtain */
+.intro { display: none; }
+.intro-on .intro {
+  display: flex; position: fixed; inset: 0; z-index: 300; background: #0f0f0f; color: #f1efea;
+  align-items: center; justify-content: center; pointer-events: none;
+  animation: intro-lift .9s cubic-bezier(.7, 0, .2, 1) 1.15s forwards;
+}
+.intro p { display: grid; justify-items: center; gap: 14px; overflow: hidden; }
+.intro span:first-child { font-family: var(--serif); text-transform: uppercase; font-size: clamp(2.6rem, 9vw, 5.5rem); letter-spacing: .16em; line-height: 1; animation: intro-in .8s cubic-bezier(.2, .8, .2, 1) both; }
+.intro span:last-child { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; opacity: .7; animation: intro-in .8s cubic-bezier(.2, .8, .2, 1) .15s both; }
+@keyframes intro-in { from { opacity: 0; translate: 0 40%; } }
+@keyframes intro-lift { to { transform: translateY(-100%); } }
+.intro-on .js .hero-name span, .intro-on.js .hero-name span { animation-delay: calc(1.35s + var(--ld, 0s)); }
+.js .hero-name span:nth-child(2) { --ld: .06s; }
+.js .hero-name span:nth-child(3) { --ld: .12s; }
+.js .hero-name span:nth-child(4) { --ld: .18s; }
+.js .hero-name span:nth-child(5) { --ld: .24s; }
+.js .hero-name span:nth-child(6) { --ld: .30s; }
+
+/* 8. magnetic buttons */
+.magnetic { transition: translate .45s cubic-bezier(.2, .8, .2, 1); }
+.magnetic.pulling { transition-duration: .12s; }
+
+/* 9. rotating role word */
+.rotator { display: inline-grid; vertical-align: bottom; overflow: hidden; height: 1.45em; transition: width .5s cubic-bezier(.2, .8, .2, 1); font-style: italic; font-family: var(--serif); font-size: 1.12em; line-height: 1.3; }
+.rotator > span { grid-area: 1 / 1; white-space: nowrap; translate: 0 110%; opacity: 0; transition: translate .6s cubic-bezier(.2, .8, .2, 1), opacity .4s ease; }
+.rotator > span.is-on { translate: 0 0; opacity: 1; }
+.rotator > span.is-out { translate: 0 -110%; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rotator > span { transition: none; }
+}
+.rotator > span { justify-self: start; }
+@media (max-width: 759px) {
+  .site-footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .site-footer p { white-space: nowrap; font-size: .68rem; }
+}
