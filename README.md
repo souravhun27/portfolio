@@ -20,7 +20,7 @@ sitemap.xml
 (Or run `python3 -m http.server` in this folder and open http://localhost:8000.)
 
 ## Things you must replace
-- **Photo:** your portrait is `assets/images/profile-480.webp` and `profile-1000.webp` (square). To change it, replace both files.
+- **Photo:** your portrait is `assets/images/profile-portrait-450.webp` and `profile-portrait-600.webp` (3:4). To change it, replace both files.
 - **Project links:** Harbour and RogMitra.AI open their live demos, AdShield opens its demo video, and Lumen has both a Live Demo and a GitHub button.
 - **Project images:** each thumbnail is two WebP files, `project-NAME-800.webp` and `project-NAME-1600.webp` (16:9). Phones load the small one. When you replace one, save both sizes; if you keep the same names, add a `?v=` number to the `src`/`srcset` so browsers fetch the new files.
 - **Resume:** edit `resume/resume.tex`, run `pdflatex resume.tex` in that folder, copy the PDF to `assets/resume.pdf` and bump `?v=` on the resume links.
