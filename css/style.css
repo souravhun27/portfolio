@@ -469,16 +469,6 @@ svg[aria-hidden="true"] { width: 1em; height: 1em; flex: none; }
 /* 9. scroll progress line under the nav */
 .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
 
-/* 5. running tickers */
-.ticker {
-  position: relative; width: 100vw; margin: 36px 0 0 calc(50% - 50vw);
-  background: var(--ink); color: var(--paper); overflow: hidden; white-space: nowrap;
-  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
-}
-.ticker-track { display: inline-flex; animation: ticker 48s linear infinite; }
-.ticker-track span { padding: 13px 0; font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-@keyframes ticker { to { transform: translateX(-50%); } }
 
 /* 6. headings rise from behind a line */
 .rise { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
@@ -550,7 +540,6 @@ svg[aria-hidden="true"] { width: 1em; height: 1em; flex: none; }
   .project-list > .project { scroll-snap-align: start; }
   .carousel-count { display: block; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: -8px; }
   .carousel-count span { color: var(--ink); }
-  .ticker { margin-top: 28px; }
 }
 @media (max-width: 420px) { .project-list { margin: 0 -12px; padding: 0 12px 6px; scroll-padding: 0 12px; } }
 @media (min-width: 760px) { .menu-socials { display: none; } }
@@ -559,7 +548,6 @@ svg[aria-hidden="true"] { width: 1em; height: 1em; flex: none; }
 @media (prefers-reduced-motion: reduce) {
   .rise > .rise-in { translate: none; }
   .js .project .shot img { clip-path: none; }
-  .ticker-track { animation: none; }
 }
 
 /* fixes after review */
@@ -571,8 +559,6 @@ svg[aria-hidden="true"] { width: 1em; height: 1em; flex: none; }
   .menu-socials { gap: 10px; }
   .scroll-btn:not(.up) { opacity: 0; pointer-events: none; }
 }
-.ticker .ticker-track span { padding-right: .45em; }
-.ticker-track { animation-duration: 90s; }
 
 /* =========================================================
    Dark mode (follows the device setting)
