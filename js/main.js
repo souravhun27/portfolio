@@ -14,7 +14,7 @@
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* ---------- headings rise from behind a line ---------- */
-  $$('.card-title, .about-text h2, .intro-card h2, .project h3, .cs-section h2').forEach(h => {
+  $$('.card-title, .about-text h2, .intro-card h2, .project h3').forEach(h => {
     h.classList.add('rise');
     h.innerHTML = `<span class="rise-in">${h.innerHTML}</span>`;
   });
