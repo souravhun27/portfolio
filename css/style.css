@@ -773,3 +773,13 @@ html.theme-anim, html.theme-anim * { transition: background-color .35s ease, col
   .scroll-btn:not(.up):focus-visible { visibility: hidden; }
 }
 .js .reveal.instant, .js .reveal.instant * { transition: none !important; }
+
+/* project thumbnails: light and dark versions follow the theme (and the toggle) */
+.shot .shot-dark { display: none; }
+:root[data-theme="dark"] .shot .shot-light { display: none; }
+:root[data-theme="dark"] .shot .shot-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .shot .shot-light { display: none; }
+  :root:not([data-theme="light"]) .shot .shot-dark { display: block; }
+}
+.shot { background: transparent; }

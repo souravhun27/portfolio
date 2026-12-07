@@ -222,8 +222,9 @@
     });
 
     $$('.index-list a[data-preview]').forEach(a => {
-      const img = new Image(); img.src = a.dataset.preview; // preload
-      a.addEventListener('pointerenter', () => { px = mx; py = my; prev.style.backgroundImage = `url("${a.dataset.preview}")`; prev.classList.add('on'); });
+      const isDark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const img = new Image(); img.src = (isDark() && a.dataset.previewDark) || a.dataset.preview; // preload the version for the current theme
+      a.addEventListener('pointerenter', () => { px = mx; py = my; const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; prev.style.backgroundImage = `url("${(dark && a.dataset.previewDark) || a.dataset.preview}")`; prev.classList.add('on'); });
       a.addEventListener('pointerleave', () => prev.classList.remove('on'));
     });
   }
