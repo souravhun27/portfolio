@@ -307,4 +307,146 @@
       intro.remove();
     }
   }
+
+  /* ---------- live project drawings ---------- */
+  (() => {
+    const arts = $$('.shot.live');
+    if (!arts.length) return;
+    const visible = new Map();
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => visible.set(e.target, e.isIntersecting)), { threshold: 0.15 }) : null;
+    arts.forEach(a => { visible.set(a, !io); if (io) io.observe(a); });
+    const live = a => !reduced && visible.get(a) && !document.hidden;
+    const q = (a, s) => a.querySelector(s), qa = (a, s) => Array.from(a.querySelectorAll(s));
+    const loop = (a, ms, fn) => setInterval(() => { if (live(a)) fn(); }, ms);
+
+    /* Harbour: windows come alive; a request travels from raised to resolved */
+    const hb = $('.shot.live[data-art="harbour"]');
+    if (hb) {
+      const wins = qa(hb, '.win'), stages = qa(hb, '.stage'), labels = qa(hb, '.stage-l');
+      const req = q(hb, '.req'), pulse = q(hb, '.pulse'), call = q(hb, '.callout'), fl = q(hb, '.req-floor'), iss = q(hb, '.req-issue'), prog = q(hb, '.prog');
+      const xs = stages.map(c => +c.getAttribute('cx'));
+      const issues = ['Corridor light', 'Leaking tap', 'AC not cooling', 'Door lock', 'Lift button'];
+      let target = null, stage = 0, n = 0;
+      const pick = () => {
+        if (target) target.classList.remove('target');
+        target = wins[(Math.random() * wins.length) | 0];
+        target.classList.add('target'); target.classList.remove('on');
+        const x = +target.getAttribute('x') + 12, y = +target.getAttribute('y') + 13;
+        pulse.setAttribute('cx', x); pulse.setAttribute('cy', y);
+        call.setAttribute('x1', x + 16); call.setAttribute('y1', y); call.setAttribute('x2', 600); call.setAttribute('y2', y);
+        fl.setAttribute('x', 610); fl.setAttribute('y', y - 6); fl.textContent = 'FLOOR ' + target.dataset.f;
+        iss.setAttribute('x', 610); iss.setAttribute('y', y + 26); iss.textContent = issues[n++ % issues.length];
+        req.classList.remove('done');
+      };
+      const setStage = s => {
+        stage = s;
+        stages.forEach((c, i) => c.classList.toggle('reached', i <= s));
+        labels.forEach((t, i) => t.classList.toggle('reached', i <= s));
+        prog.setAttribute('x2', xs[Math.max(0, s)]);
+        if (s === 3) { req.classList.add('done'); target.classList.remove('target'); target.classList.add('on'); }
+      };
+      wins.forEach(w => { if (Math.random() < 0.3) w.classList.add('on'); });
+      pick(); setStage(reduced ? 2 : 0);
+      loop(hb, 1700, () => { if (stage === 3) { pick(); setStage(0); } else setStage(stage + 1); });
+      loop(hb, 900, () => { const w = wins[(Math.random() * wins.length) | 0]; if (w !== target) w.classList.toggle('on'); });
+    }
+
+    /* RogMitra: cases change; bars re-explain each prediction */
+    const rm = $('.shot.live[data-art="rogmitra"]');
+    if (rm) {
+      const cases = [
+        ['Pneumonia', 0.82, [['Persistent cough', .36], ['Fever', .28], ['Fatigue', .12], ['Loss of appetite', .06], ['Headache', -.04]], [.74, .89]],
+        ['Malaria', 0.77, [['Chills', .31], ['High fever', .26], ['Sweating', .18], ['Headache', .08], ['Cough', -.05]], [.66, .85]],
+        ['Typhoid', 0.71, [['Prolonged fever', .29], ['Abdominal pain', .21], ['Weakness', .11], ['Constipation', .07], ['Rash', -.06]], [.58, .80]],
+      ];
+      const dx = q(rm, '.dx'), prob = q(rm, '.prob'), bars = qa(rm, '.bar'), syms = qa(rm, '.sym'), vals = qa(rm, '.val'), band = q(rm, '.band'), conf = q(rm, '.conf');
+      const ZERO = 330, SCALE = 760, X = v => 330 + v * 380;
+      let k = 0, mid = .82, spread = [.74, .89];
+      const show = c => {
+        const [name, p, rows, ci] = cases[c];
+        [dx, prob, ...syms, ...vals].forEach(t => t.classList.add('swap'));
+        bars.forEach(b => { b.style.transform = 'scaleX(0)'; });
+        setTimeout(() => {
+          dx.textContent = name; prob.textContent = p.toFixed(2);
+          rows.forEach(([lab, v], i) => {
+            const w = Math.abs(v) * SCALE, b = bars[i];
+            b.classList.toggle('neg', v < 0);
+            b.setAttribute('width', w); b.setAttribute('x', v < 0 ? ZERO - w : ZERO);
+            syms[i].textContent = lab.toUpperCase();
+            vals[i].textContent = (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2);
+            vals[i].setAttribute('x', v < 0 ? ZERO - w - 10 : ZERO + w + 12);
+            vals[i].setAttribute('text-anchor', v < 0 ? 'end' : 'start');
+          });
+          mid = p; spread = ci;
+          band.setAttribute('x1', X(ci[0])); band.setAttribute('x2', X(ci[1])); conf.setAttribute('cx', X(p));
+          [dx, prob, ...syms, ...vals].forEach(t => t.classList.remove('swap'));
+          bars.forEach((b, i) => setTimeout(() => { b.style.transform = 'scaleX(1)'; }, reduced ? 0 : 90 * i));
+        }, reduced ? 0 : 450);
+      };
+      show(0);
+      loop(rm, 4200, () => { k = (k + 1) % cases.length; show(k); });
+      loop(rm, 320, () => { const r = spread[0] + Math.random() * (spread[1] - spread[0]); conf.setAttribute('cx', X(mid * 0.6 + r * 0.4)); });
+    }
+
+    /* AdShield: clean -> perturbed (fooled, flagged) -> defended */
+    const ad = $('.shot.live[data-art="adshield"]');
+    if (ad) {
+      const px = qa(ad, '.pert .px'), base = px.map(r => +r.dataset.v);
+      const pred = q(ad, '.pred'), tag = q(ad, '.tag'), scan = q(ad, '.scan');
+      const x0 = 482, x1 = 482 + 16 * 13;
+      let phase = 0, noise = 0, sx = x0;
+      const paint = () => px.forEach((r, i) => {
+        const v = Math.max(0, Math.min(1, base[i] + (Math.random() - .5) * noise));
+        r.setAttribute('fill-opacity', (v * 0.95).toFixed(3));
+      });
+      const setPhase = p => {
+        phase = p;
+        if (p === 0) { noise = 0; pred.textContent = 'Retriever'; pred.classList.remove('fooled'); tag.textContent = 'CLEAN INPUT'; }
+        if (p === 1) { noise = 0.62; pred.textContent = 'Panda'; pred.classList.add('fooled'); tag.textContent = 'FOOLED — SCANNING'; sx = x0; scan.classList.add('on'); }
+        if (p === 2) { tag.textContent = 'ATTACK DETECTED'; scan.classList.remove('on'); }
+        if (p === 3) { pred.textContent = 'Retriever'; pred.classList.remove('fooled'); tag.textContent = 'DEFENDED'; }
+        paint();
+      };
+      setPhase(reduced ? 1 : 0);
+      loop(ad, 2100, () => setPhase((phase + 1) % 4));
+      loop(ad, 110, () => {
+        if (noise) paint();
+        if (phase === 1) { sx = Math.min(x1, sx + 12); scan.setAttribute('x1', sx); scan.setAttribute('x2', sx); }
+      });
+    }
+
+    /* Lumen: a drifting constellation; links light up as if retrieved */
+    const lu = $('.shot.live[data-art="lumen"]');
+    if (lu) {
+      const nodes = qa(lu, '.node'), edges = qa(lu, '.edge');
+      const home = nodes.map(g => { const m = g.getAttribute('transform').match(/translate\(([\d.]+) ([\d.]+)\)/); return [+m[1], +m[2]]; });
+      const ph = nodes.map((_, i) => [i * 1.7, i * 2.3, 0.00045 + (i % 4) * 0.00011]);
+      const pos = home.map(p => p.slice());
+      const hubs = edges.filter(e => e.classList.contains('hub'));
+      let h = 0;
+      const frame = t => {
+        if (live(lu)) {
+          nodes.forEach((g, i) => {
+            const a = i === 0 ? 3 : 9;
+            pos[i][0] = home[i][0] + Math.sin(t * ph[i][2] + ph[i][0]) * a;
+            pos[i][1] = home[i][1] + Math.cos(t * ph[i][2] * 1.3 + ph[i][1]) * a;
+            g.setAttribute('transform', `translate(${pos[i][0].toFixed(1)} ${pos[i][1].toFixed(1)})`);
+          });
+          edges.forEach(e => {
+            const a = pos[+e.dataset.a], b = pos[+e.dataset.b];
+            e.setAttribute('x1', a[0].toFixed(1)); e.setAttribute('y1', a[1].toFixed(1));
+            e.setAttribute('x2', b[0].toFixed(1)); e.setAttribute('y2', b[1].toFixed(1));
+          });
+        }
+        requestAnimationFrame(frame);
+      };
+      if (!reduced) requestAnimationFrame(frame);
+      const light = () => {
+        hubs.forEach(e => e.classList.remove('hl')); nodes.forEach(n => n.classList.remove('hl'));
+        const e = hubs[h++ % hubs.length]; e.classList.add('hl'); nodes[+e.dataset.b].classList.add('hl');
+      };
+      light();
+      loop(lu, 1600, light);
+    }
+  })();
 })();
