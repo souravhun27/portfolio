@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <title>Page not found · Sourav</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/portfolio/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/portfolio/assets/images/apple-touch-icon.png">
+  <link rel="preload" href="/portfolio/assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/portfolio/css/style.css?v=20">
+  <style>
+    .nf { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
+    .nf-top { display: flex; justify-content: space-between; align-items: center; min-height: 72px; border-bottom: 1px solid var(--ink); }
+    .nf-main { display: flex; flex-direction: column; justify-content: center; padding: 48px 0; }
+    .nf-kicker { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+    .nf-code { font-family: var(--serif); font-size: clamp(7rem, 30vw, 17rem); line-height: .85; letter-spacing: .02em; margin: 12px 0 18px; color: transparent; -webkit-text-stroke: 1px var(--ink); }
+    .nf-title { font-family: var(--serif); font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.05; }
+    .nf-line { color: var(--muted); margin: 12px 0 28px; max-width: 42ch; }
+    .nf-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .nf-foot { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0 20px; border-top: 1px solid var(--ink); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    @media (max-width: 480px) { .nf { padding: 0 12px; } .nf-actions { display: grid; grid-template-columns: 1fr; } .nf-actions .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="nf">
+  <header class="nf-top">
+    <a class="logo" href="/portfolio/" aria-label="Sourav, back to the portfolio">Sourav</a>
+    <span class="nf-kicker">Error 404</span>
+  </header>
+
+  <main class="nf-main" id="main">
+    <p class="nf-kicker">Page not found</p>
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h1 class="nf-title">This page doesn&rsquo;t exist.</h1>
+    <p class="nf-line">The link may be old or mistyped. Everything is on the main page.</p>
+    <div class="nf-actions">
+      <a class="btn btn-dark" href="/portfolio/">Back to portfolio <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-soft" href="/portfolio/#projects">View projects <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </main>
+
+  <footer class="nf-foot">
+    <span>&copy;<span id="year">2026</span> Sourav</span>
+    <a href="mailto:souravhun@gmail.com">Email</a>
+  </footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

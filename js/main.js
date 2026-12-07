@@ -42,6 +42,12 @@
     revealEls.forEach(el => io.observe(el));
   }
 
+  /* keyboard focus reveals its section at once, so focus never lands on something still fading in */
+  document.addEventListener('focusin', e => {
+    const r = e.target.closest && e.target.closest('.reveal');
+    if (r) r.classList.add('in', 'done', 'instant');
+  });
+
   /* ---------- header shadow ---------- */
   const header = $('.site-header');
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);

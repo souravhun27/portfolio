@@ -50,3 +50,10 @@ Your site appears at `https://USERNAME.github.io/REPO/` after a minute. All path
 ## Dark mode
 The site follows the visitor's light or dark setting automatically. Colours are CSS variables at the top of
 `css/style.css`; the dark values are in the "Dark mode" block near the end.
+
+## Fonts and the 404 page
+- Fonts are self-hosted in `assets/fonts/` (DM Sans 400/500/600 and DM Serif Display regular + italic, SIL Open Font
+  License), so the site makes no requests to Google and the headline font loads straight away.
+- `404.html` is shown by GitHub Pages for any address under the site that does not exist. Its links use absolute
+  `/portfolio/...` paths so it works at any depth; if the repository is ever renamed, update those paths.
+

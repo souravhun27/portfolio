@@ -1,3 +1,10 @@
+/* Self-hosted fonts (DM Sans, DM Serif Display; SIL Open Font License) */
+@font-face { font-family: "DM Serif Display"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Serif Display"; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/dm-serif-display-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/dm-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/dm-sans-latin-600-normal.woff2") format("woff2"); }
+
 /* =========================================================
    Sourav · Portfolio — minimal bento style
    ========================================================= */
@@ -756,3 +763,13 @@ html.theme-anim, html.theme-anim * { transition: background-color .35s ease, col
 .avatar { aspect-ratio: 4 / 5; }
 .avatar img { object-position: 50% 0; }
 @media (min-width: 600px) { .avatar { aspect-ratio: 3 / 4; } }
+
+/* keyboard: never focus something invisible */
+.skip-link { z-index: 400; }
+.scroll-btn.is-scrolling { visibility: hidden; transition: opacity .35s ease, translate .35s ease, visibility 0s .35s; }
+.scroll-btn:focus-visible { opacity: 1; visibility: visible; translate: 0 0; pointer-events: auto; }
+@media (max-width: 759px) {
+  .scroll-btn:not(.up) { visibility: hidden; }
+  .scroll-btn:not(.up):focus-visible { visibility: hidden; }
+}
+.js .reveal.instant, .js .reveal.instant * { transition: none !important; }
