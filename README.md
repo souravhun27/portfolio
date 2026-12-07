@@ -42,7 +42,7 @@ Your site appears at `https://USERNAME.github.io/REPO/` after a minute. All path
 (Naming the repo `USERNAME.github.io` serves it at the root domain.)
 
 ## Search and visitor stats
-- `sitemap.xml` lists the site. Submit `https://souravhun27.github.io/portfolio/sitemap.xml` in Google Search Console
+- `sitemap.xml` lists the site. Submit `https://souravhun.pages.dev/sitemap.xml` in Google Search Console
   (a `robots.txt` would have no effect, because GitHub Pages serves this site under `/portfolio/`, not the domain root).
 - Visitor stats: create a free account at goatcounter.com, then in `index.html` replace `YOURCODE` in the
   commented GoatCounter script near the end of `<head>` and remove the comment markers around it.
@@ -54,6 +54,12 @@ The site follows the visitor's light or dark setting automatically. Colours are 
 ## Fonts and the 404 page
 - Fonts are self-hosted in `assets/fonts/` (DM Sans 400/500/600 and DM Serif Display regular + italic, SIL Open Font
   License), so the site makes no requests to Google and the headline font loads straight away.
-- `404.html` is shown by GitHub Pages for any address under the site that does not exist. Its links use absolute
-  `/portfolio/...` paths so it works at any depth; if the repository is ever renamed, update those paths.
+- `404.html` is shown for any address that does not exist. A small script at the top sets the base path
+  (`/portfolio/` on GitHub Pages, `/` on Cloudflare Pages) so its links work on both hosts and at any depth.
+
+## Hosting
+The main address is **https://souravhun.pages.dev** (Cloudflare Pages, project `souravhun`). It publishes
+automatically from the `main` branch, with no build step. The same files are also published by GitHub Pages at
+https://souravhun27.github.io/portfolio/ as a backup; the canonical link in `index.html` points search engines to the
+Cloudflare address.
 

@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // GitHub Pages serves the site under /portfolio/, Cloudflare Pages at the root.
+    var B = location.hostname.endsWith('github.io') ? '/portfolio/' : '/';
+    document.write('<base href="' + B + '">'
+      + '<link rel="icon" href="' + B + 'assets/images/favicon.svg" type="image/svg+xml">'
+      + '<link rel="apple-touch-icon" href="' + B + 'assets/images/apple-touch-icon.png">'
+      + '<link rel="preload" href="' + B + 'assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
+      + '<link rel="stylesheet" href="' + B + 'css/style.css?v=20">');
+  </script>
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
   <title>Page not found · Sourav</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="/portfolio/assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/portfolio/assets/images/apple-touch-icon.png">
-  <link rel="preload" href="/portfolio/assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/portfolio/css/style.css?v=20">
   <style>
     .nf { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
     .nf-top { display: flex; justify-content: space-between; align-items: center; min-height: 72px; border-bottom: 1px solid var(--ink); }
@@ -33,7 +38,7 @@
 
 <div class="nf">
   <header class="nf-top">
-    <a class="logo" href="/portfolio/" aria-label="Sourav, back to the portfolio">Sourav</a>
+    <a class="logo" href="./" aria-label="Sourav, back to the portfolio">Sourav</a>
     <span class="nf-kicker">Error 404</span>
   </header>
 
@@ -43,8 +48,8 @@
     <h1 class="nf-title">This page doesn&rsquo;t exist.</h1>
     <p class="nf-line">The link may be old or mistyped. Everything is on the main page.</p>
     <div class="nf-actions">
-      <a class="btn btn-dark" href="/portfolio/">Back to portfolio <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn-soft" href="/portfolio/#projects">View projects <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-dark" href="./">Back to portfolio <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-soft" href="./#projects">View projects <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </main>
 
